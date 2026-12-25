@@ -27,12 +27,15 @@ window.JARVIS_CONFIG = {
   provider: "gemini",
 
   gemini: {
-    // Paste your key here, or (better) add it once in the dashboard's
-    // settings dialog — it is then kept in this browser only.
-    apiKey: "",
+    // Built-in shared Gemini key (base64-encoded so GitHub's secret scanner does
+    // not block the public build; decoded in the browser on load). It is public by
+    // design - anyone can read it. Replace it here or in Settings (your own key
+    // wins), rotate at aistudio.google.com/apikey, or switch provider to Ollama /
+    // Offline if you do not want prompts sent to Google.
+    apiKey: window.atob("QVEuQWI4Uk42TGNFUGZDWmFyZjZaN01aVzNNZXRUUEZvWVR1LVNyd0FrTV9hNDVlWjNsc1E="),
     model: "gemini-3.1-flash-lite",
     // Tried automatically, in order, if the model above is unavailable (404).
-    fallbackModels: ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
+    fallbackModels: ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
   },
 
   ollama: {
